@@ -258,6 +258,8 @@ STAGE_TOOLS = {
 def pick_backend(backend: str = "auto") -> str:
     if backend != "auto":
         return backend
+    if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+        return "claude-code"  # subscription billing preferred when present
     has_key = bool(os.environ.get("ANTHROPIC_API_KEY")
                    or os.environ.get("ANTHROPIC_AUTH_TOKEN"))
     return "api" if has_key else "claude-code"

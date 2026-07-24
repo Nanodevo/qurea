@@ -8,6 +8,8 @@ only act through the pipeline's tools, exactly as in the API backend.
 """
 from __future__ import annotations
 
+import os
+
 import anyio
 
 from claude_agent_sdk import (
@@ -43,8 +45,29 @@ def _server():
         tools=[_make_sdk_tool(n, s) for n, s in agents.TOOL_SPECS.items()])
 
 
+def _sanitize_env() -> None:
+    """Give the spawned CLI a clean authentication environment.
+
+    When this pipeline itself runs inside a Claude Code / desktop-app
+    session, the parent injects ANTHROPIC_BASE_URL (a session-scoped
+    proxy) and CLAUDE_CODE_* session variables that break the nested
+    CLI's auth. Also drop ANTHROPIC_API_KEY when a subscription token
+    is present, so a credit-less key cannot shadow it.
+    """
+    keep = {"CLAUDE_CODE_OAUTH_TOKEN"}
+    for name in list(os.environ):
+        if name in keep:
+            continue
+        if (name.startswith("CLAUDE_CODE_") or name.startswith("CLAUDE_")
+                or name in ("CLAUDECODE", "ANTHROPIC_BASE_URL")):
+            os.environ.pop(name, None)
+    if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+        os.environ.pop("ANTHROPIC_API_KEY", None)
+
+
 async def _query_once(system: str, prompt: str,
                       tool_names: list[str] | None) -> str:
+    _sanitize_env()
     opts = ClaudeAgentOptions(
         system_prompt=system,
         max_turns=50,
