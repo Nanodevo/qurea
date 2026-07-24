@@ -100,11 +100,17 @@ only. Lindblad noise channels are the natural next stage.
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env           # then put your ANTHROPIC_API_KEY in .env
+cp .env.example .env           # add a credential (see below)
 python run.py "How does MAGIC gate fidelity scale with the magnetic-field gradient?"
 ```
 
-(`export ANTHROPIC_API_KEY=...` or an `ant auth login` profile work too.)
+Two ways to authenticate (`--backend` overrides the auto-detection):
+
+- **Claude subscription (no API credits):** run
+  `.venv/lib/python3.11/site-packages/claude_agent_sdk/_bundled/claude setup-token`
+  once and put the printed token in `.env` as `CLAUDE_CODE_OAUTH_TOKEN`.
+  The pipeline then runs through the Claude Agent SDK against your plan.
+- **API key:** set `ANTHROPIC_API_KEY` in `.env` (pay-as-you-go).
 
 Reports land in `reports/`, the persistent knowledge base in
 `data/knowledge.db`.
