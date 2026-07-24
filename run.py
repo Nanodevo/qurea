@@ -35,17 +35,25 @@ from qurea.store import KnowledgeStore  # noqa: E402
 
 
 def main() -> int:
-    if len(sys.argv) < 2:
+    args = sys.argv[1:]
+    backend = "auto"
+    if "--backend" in args:
+        i = args.index("--backend")
+        backend = args[i + 1]
+        del args[i:i + 2]
+    if not args:
         print(__doc__)
+        print("Options: --backend api|claude-code|auto  "
+              "(auto: api if ANTHROPIC_API_KEY is set, else claude-code)")
         return 1
-    question = " ".join(sys.argv[1:])
+    question = " ".join(args)
 
     run_id = time.strftime("%Y%m%d-%H%M%S")
     store = KnowledgeStore(ROOT / "data" / "knowledge.db")
 
     print(f"run {run_id}: {question}\n")
     t0 = time.time()
-    report = run_pipeline(question, store, run_id)
+    report = run_pipeline(question, store, run_id, backend=backend)
 
     slug = re.sub(r"[^a-z0-9]+", "-", question.lower()).strip("-")[:60]
     out = ROOT / "reports" / f"{run_id}-{slug}.md"
