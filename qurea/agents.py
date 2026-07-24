@@ -144,7 +144,9 @@ def run_simulation(b_grad_t_per_m: float, nu_z_khz: float,
         n_phon: phonon truncation per mode (4-24); 8 is a good default,
             raise it to check convergence.
         n_thermal: mean thermal phonon number of the initial motional
-            state (0 = ground-state cooled).
+            state (0 = ground-state cooled). NOTE: thermal runs use
+            density-matrix evolution and take minutes of wall time;
+            use at most 2-3 per run, at modest n_phon.
     """
     if _CTX.simulations_used >= MAX_SIMULATIONS:
         return (f"ERROR: simulation budget of {MAX_SIMULATIONS} runs "
