@@ -94,16 +94,19 @@ def impl_run_simulation(b_grad_t_per_m: float, nu_z_khz: float,
     if _CTX.simulations_used >= MAX_SIMULATIONS:
         return (f"ERROR: simulation budget of {MAX_SIMULATIONS} runs "
                 "exhausted. Conclude with the data you have.")
-    _CTX.simulations_used += 1
-    _CTX.log(f"  [tool] run_simulation {_CTX.simulations_used}/"
+    _CTX.log(f"  [tool] run_simulation {_CTX.simulations_used + 1}/"
              f"{MAX_SIMULATIONS}: b={b_grad_t_per_m} T/m, "
              f"nu_z={nu_z_khz} kHz, n_phon={n_phon}, n_th={n_thermal}")
     try:
         result = run_magic_experiment(
             b_grad=float(b_grad_t_per_m), nu_z_khz=float(nu_z_khz),
             n_phon=int(n_phon), n_thermal=float(n_thermal))
-    except ValueError as exc:
-        return f"ERROR: {exc}"
+    except Exception as exc:
+        # Failed runs (bad parameters, diverging gate time, integrator
+        # trouble) do NOT count against the simulation budget.
+        _CTX.log(f"  [tool]   -> failed, budget not consumed: {exc}")
+        return f"ERROR (no budget consumed): {exc}"
+    _CTX.simulations_used += 1
     eid = _CTX.store.add_experiment(
         _CTX.run_id, params=result["inputs"], result=result,
         hypothesis_id=int(hypothesis_id))

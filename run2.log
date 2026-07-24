@@ -1,0 +1,43 @@
+run 20260724-185105: How does MAGIC two-qubit gate fidelity scale with the magnetic-field gradient, and how robust is it to imperfect ground-state cooling?
+
+[backend] claude-code
+[stage 1/4] literature search
+  [tool] recall_prior_knowledge: 'MAGIC two-qubit gate fidelity magnetic-field gradient trapped ions ground-state cooling' -> 5 hits
+  [tool] search_arxiv: 'MAGIC magnetic gradient induced coupling two-qubit gate fidelity trapped ions'
+  [tool] search_arxiv: 'magnetic field gradient microwave two-qubit gate fidelity scaling trapped ions thermal motional state'
+  [tool] search_arxiv: 'robustness two-qubit entangling gate imperfect ground-state cooling thermal phonon trapped ion fidelity'
+  [tool] search_arxiv: 'magnetic gradient induced coupling MAGIC static gradient microwave qubit J-coupling scaling gradient strength'
+  [tool] search_arxiv: 'oscillating magnetic field gradient microwave two-qubit gate fidelity phonon occupation thermal robustness Srinivas'
+  [tool] save_paper #6: Trapped-ion two-qubit gates with >99.99% fidelity without ground-state
+  [tool] save_paper #7: Trapped-ion spin-motion coupling with microwaves and a near-motional o
+  [tool] save_paper #8: One- and two-qubit gate infidelities due to motional errors in trapped
+  [tool] save_note #6: The 'smooth gate' adiabatically eliminates residual spin-motion entang
+  [tool] save_note #7: For the smooth gate, the two-qubit error remains ≲5×10⁻⁴ for ions with
+  [tool] save_note #8: Spin-motion coupling can be realized with microwaves plus a magnetic-f
+  [tool] save_note #9: Analytic formulae are derived for two-qubit gate infidelity contributi
+[stage 2/4] hypothesis generation (4 notes)
+  [tool] recall_prior_knowledge: 'MAGIC two-qubit gate fidelity scaling magnetic gradient thermal phonon number robustness ground-state cooling' -> 9 hits
+  [tool] propose_hypothesis #1: For an ideal unitary two-ion MAGIC gate, the residual two-qubit infide
+  [tool] propose_hypothesis #2: Raising the trap (motional) frequency suppresses the gate's sensitivit
+  [tool] propose_hypothesis #3: The entangling geometric phase of the MAGIC gate scales with the squar
+[stage 3/4] experiments (3 hypotheses, budget 12 simulations)
+  [tool] run_simulation 1/12: b=1 T/m, nu_z=1000 kHz, n_phon=8, n_th=0
+/Users/emreacar/Documents/qurea/.venv/lib/python3.11/site-packages/scipy/integrate/_ode.py:418: UserWarning: _zvode: Excess work done on this call. (Perhaps wrong MF.)
+  self._y, self.t = mth(self.f, self.jac or (lambda: None),
+  [tool] run_simulation 2/12: b=5 T/m, nu_z=1000 kHz, n_phon=8, n_th=0
+  [tool] run_simulation 3/12: b=10 T/m, nu_z=1000 kHz, n_phon=8, n_th=0
+  [tool] run_simulation 4/12: b=20 T/m, nu_z=1000 kHz, n_phon=8, n_th=0
+  [tool] run_simulation 5/12: b=40 T/m, nu_z=1000 kHz, n_phon=8, n_th=0
+  [tool] run_simulation 6/12: b=60 T/m, nu_z=1000 kHz, n_phon=8, n_th=0
+  [tool] run_simulation 7/12: b=100 T/m, nu_z=1000 kHz, n_phon=8, n_th=0
+  [tool] run_simulation 8/12: b=150 T/m, nu_z=1000 kHz, n_phon=8, n_th=0
+  [tool] run_simulation 9/12: b=200 T/m, nu_z=1000 kHz, n_phon=8, n_th=0
+  [tool] run_simulation 10/12: b=300 T/m, nu_z=1000 kHz, n_phon=8, n_th=0
+  [tool] run_simulation 11/12: b=300 T/m, nu_z=1000 kHz, n_phon=16, n_th=0
+  [tool] run_simulation 12/12: b=300 T/m, nu_z=1000 kHz, n_phon=24, n_th=0
+  [tool] conclude_hypothesis #3: refuted
+  [tool] conclude_hypothesis #1: inconclusive
+  [tool] conclude_hypothesis #2: inconclusive
+[stage 4/4] report writing
+
+done in 780s -> /Users/emreacar/Documents/qurea/reports/20260724-185105-how-does-magic-two-qubit-gate-fidelity-scale-with-the-magnet.md

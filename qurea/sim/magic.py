@@ -30,6 +30,12 @@ BOUNDS = {
     "g_f": (0.5, 2.5),             # effective Lande factor
 }
 
+# Fail fast instead of grinding: the gate time scales as 1/(b^2) and
+# weak-coupling parameter combinations push it to seconds of simulated
+# time (millions of trap cycles), which the integrator cannot finish in
+# reasonable wall time.
+MAX_GATE_TIME_S = 0.5
+
 
 def magic_j_coupling(b_grad: float, nu_z: float, g_f: float, m_ion: float) -> float:
     """Leading-order MAGIC J-coupling for a 2-ion chain (COM + stretch).
@@ -90,6 +96,11 @@ def run_magic_experiment(
 
     j_eff = magic_j_coupling(b_grad, nu_z, g_f, m_ion)
     t_gate = np.pi / (4.0 * abs(j_eff))
+    if t_gate > MAX_GATE_TIME_S:
+        raise ValueError(
+            f"gate time {t_gate:.3g} s exceeds the {MAX_GATE_TIME_S} s "
+            "simulation limit (J_eff too small at this operating point); "
+            "increase b_grad or decrease nu_z_khz")
 
     n_phon = int(n_phon)
     dims = [2, 2, n_phon, n_phon]
