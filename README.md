@@ -100,9 +100,11 @@ only. Lindblad noise channels are the natural next stage.
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-export ANTHROPIC_API_KEY=...   # or: ant auth login
+cp .env.example .env           # then put your ANTHROPIC_API_KEY in .env
 python run.py "How does MAGIC gate fidelity scale with the magnetic-field gradient?"
 ```
+
+(`export ANTHROPIC_API_KEY=...` or an `ant auth login` profile work too.)
 
 Reports land in `reports/`, the persistent knowledge base in
 `data/knowledge.db`.

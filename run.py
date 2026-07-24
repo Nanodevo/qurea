@@ -8,15 +8,30 @@ Requires Anthropic API credentials (ANTHROPIC_API_KEY, or an
 `ant auth login` profile). The run writes its knowledge base to
 data/knowledge.db and the report to reports/.
 """
+import os
 import re
 import sys
 import time
 from pathlib import Path
 
-from qurea.agents import run_pipeline
-from qurea.store import KnowledgeStore
-
 ROOT = Path(__file__).parent
+
+
+def load_dotenv(path: Path) -> None:
+    """Load KEY=VALUE lines from .env into the environment (no deps)."""
+    if not path.exists():
+        return
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            key, _, value = line.partition("=")
+            os.environ.setdefault(key.strip(), value.strip().strip("'\""))
+
+
+load_dotenv(ROOT / ".env")
+
+from qurea.agents import run_pipeline  # noqa: E402  (needs env for client)
+from qurea.store import KnowledgeStore  # noqa: E402
 
 
 def main() -> int:
