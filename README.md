@@ -123,3 +123,9 @@ Reports land in `reports/`, the persistent knowledge base in
 - Vector-index recall when the knowledge base outgrows keyword search
 - Adversarial reviewer agent that attacks the report's claims against
   the recorded evidence before release
+- Hardware-in-the-loop validation: closing the loop against a real
+  device requires hardware running the same physics as the model, i.e.
+  a MAGIC-scheme trapped-ion machine (eleQtron's systems, currently
+  cloud-accessible to institutional partners) rather than an
+  arbitrary QPU; a superconducting backend would validate a different
+  Hamiltonian, not this simulator
