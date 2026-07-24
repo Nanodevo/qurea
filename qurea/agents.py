@@ -36,6 +36,7 @@ class RunContext:
         self.run_id = run_id
         self.log = log
         self.simulations_used = 0
+        self.search_cache: dict[str, str] = {}
 
 
 _CTX: RunContext | None = None  # set by run_pipeline; tools read it
@@ -51,9 +52,17 @@ def impl_recall_prior_knowledge(query: str) -> str:
 
 
 def impl_search_arxiv(query: str, max_results: int = 6) -> str:
+    key = " ".join(query.lower().split())
+    if key in _CTX.search_cache:
+        _CTX.log(f"  [tool] search_arxiv (repeat, cached): {query!r}")
+        return ("NOTE: you already ran this exact query; identical "
+                "results follow. Do NOT search this again - move on to "
+                "saving papers and notes.\n" + _CTX.search_cache[key])
     _CTX.log(f"  [tool] search_arxiv: {query!r}")
     results = arxiv.search(query, max_results=min(int(max_results), 10))
-    return json.dumps(results)
+    out = json.dumps(results)
+    _CTX.search_cache[key] = out
+    return out
 
 
 def impl_save_paper(title: str, arxiv_id: str = "", authors: str = "",

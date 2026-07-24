@@ -42,7 +42,7 @@ def run_stage(system: str, prompt: str, tool_names: list[str]) -> str:
     tools = _tool_defs(tool_names)
     messages = [{"role": "user", "content": prompt}]
 
-    while True:
+    for _turn in range(50):
         response = client.messages.create(
             model=agents.MODEL,
             max_tokens=agents.MAX_TOKENS,
@@ -70,6 +70,8 @@ def run_stage(system: str, prompt: str, tool_names: list[str]) -> str:
                                     "tool_use_id": block.id,
                                     "content": out})
         messages.append({"role": "user", "content": results})
+    # Turn budget exhausted: recorded artifacts survive in the store.
+    return "[stage ended: turn budget exhausted]"
 
 
 def run_report(system: str, prompt: str) -> str:

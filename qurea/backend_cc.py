@@ -80,13 +80,21 @@ async def _query_once(system: str, prompt: str,
 
     chunks: list[str] = []
     result_text = None
-    async for message in query(prompt=prompt, options=opts):
-        if isinstance(message, AssistantMessage):
-            for block in message.content:
-                if isinstance(block, TextBlock):
-                    chunks.append(block.text)
-        elif isinstance(message, ResultMessage):
-            result_text = message.result
+    try:
+        async for message in query(prompt=prompt, options=opts):
+            if isinstance(message, AssistantMessage):
+                for block in message.content:
+                    if isinstance(block, TextBlock):
+                        chunks.append(block.text)
+            elif isinstance(message, ResultMessage):
+                result_text = message.result
+    except Exception as exc:
+        # Turn exhaustion is survivable: everything the stage recorded
+        # via tools is already in the knowledge store. Anything else
+        # (auth, transport) should still fail loudly.
+        if "maximum number of turns" not in str(exc).lower():
+            raise
+        chunks.append(f"\n[stage ended: {exc}]")
     return result_text or "".join(chunks)
 
 
