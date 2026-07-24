@@ -94,6 +94,11 @@ def impl_run_simulation(b_grad_t_per_m: float, nu_z_khz: float,
     if _CTX.simulations_used >= MAX_SIMULATIONS:
         return (f"ERROR: simulation budget of {MAX_SIMULATIONS} runs "
                 "exhausted. Conclude with the data you have.")
+    if float(n_thermal) > 0 and int(n_phon) > 12:
+        return ("ERROR (no budget consumed): thermal runs (n_thermal>0) "
+                "are capped at n_phon<=12; density-matrix evolution at "
+                "higher truncation takes hours. Ensure n_phon comfortably "
+                "exceeds n_thermal, e.g. n_thermal<=8 with n_phon=12.")
     _CTX.log(f"  [tool] run_simulation {_CTX.simulations_used + 1}/"
              f"{MAX_SIMULATIONS}: b={b_grad_t_per_m} T/m, "
              f"nu_z={nu_z_khz} kHz, n_phon={n_phon}, n_th={n_thermal}")
