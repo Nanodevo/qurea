@@ -1,0 +1,30 @@
+run 20260724-220225: How robust is the ideal MAGIC two-qubit gate to imperfect ground-state cooling, and does a higher trap frequency reduce the sensitivity to thermal motion?
+
+[backend] claude-code
+[stage 1/4] literature search
+  [tool] recall_prior_knowledge: 'MAGIC two-qubit gate robustness ground-state cooling thermal motion trap frequency trapped ion' -> 12 hits
+  [tool] search_arxiv: 'MAGIC magnetic gradient induced coupling two-qubit gate trapped ion thermal motion'
+  [tool] search_arxiv: 'magnetic gradient two-qubit gate robustness ground-state cooling temperature trap frequency'
+  [tool] search_arxiv: 'MAGIC gate microwave dressed states thermal phonon occupation trap frequency scaling'
+  [tool] search_arxiv: 'Mølmer-Sørensen geometric phase gate infidelity thermal phonon Lamb-Dicke parameter trap frequency scaling'
+  [tool] save_paper #13: Trapped-ion two-qubit gates with >99.99% fidelity without ground-state
+  [tool] save_paper #14: One- and two-qubit gate infidelities due to motional errors in trapped
+  [tool] save_paper #15: Toward a Mølmer-Sørensen Gate With .9999 Fidelity
+  [tool] save_paper #16: Correction Formulas for the Mølmer-Sørensen Gate Under Strong Driving
+  [tool] save_paper #17: Bespoke Pulse Design for Robust Rapid Two-Qubit Gates with Trapped Ion
+  [tool] save_note #15: The 'smooth gate' adiabatically eliminates residual spin-motion entang
+  [tool] save_note #16: For the smooth gate the two-qubit error remains ≲5×10⁻⁴ for ions with 
+  [tool] save_note #17: Analytic formulae are derived for two-qubit gate infidelity from stati
+  [tool] save_note #18: Keeping terms up to fourth order in the Lamb-Dicke parameters (via a t
+  [tool] save_note #19: The Mølmer-Sørensen gate has inherent robustness to trap heating; its 
+  [tool] save_note #20: A quantum-master-equation pulse design for two-qubit gates that explic
+[stage 2/4] hypothesis generation (6 notes)
+  [tool] recall_prior_knowledge: 'MAGIC two-qubit gate robustness thermal phonon ground-state cooling trap frequency sensitivity' -> 12 hits
+  [tool] recall_prior_knowledge: 'gate fidelity vs initial thermal phonon number and trap frequency magnetic gradient' -> 12 hits
+  [tool] propose_hypothesis #7: For the ideal unitary MAGIC two-qubit gate, two-qubit gate infidelity 
+  [tool] propose_hypothesis #8: Increasing the trap frequency reduces the gate's sensitivity to therma
+  [tool] propose_hypothesis #9: Thermal sensitivity of the ideal MAGIC gate grows with the magnetic gr
+[stage 3/4] experiments (3 hypotheses, budget 12 simulations)
+  [tool] run_simulation 1/12: b=60 T/m, nu_z=500 kHz, n_phon=8, n_th=0
+  [tool] run_simulation 2/12: b=60 T/m, nu_z=500 kHz, n_phon=16, n_th=0
+  [tool] run_simulation 3/12: b=60 T/m, nu_z=500 kHz, n_phon=12, n_th=2

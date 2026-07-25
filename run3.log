@@ -1,0 +1,40 @@
+run 20260724-194451: How robust is the ideal MAGIC two-qubit gate to imperfect ground-state cooling, and does a higher trap frequency reduce the sensitivity to thermal motion?
+
+[backend] claude-code
+[stage 1/4] literature search
+  [tool] recall_prior_knowledge: 'MAGIC two-qubit gate robustness ground-state cooling thermal motion trap frequency trapped ion' -> 12 hits
+  [tool] search_arxiv: 'MAGIC magnetic gradient induced coupling two-qubit gate trapped ions thermal motion cooling'
+  [tool] search_arxiv: 'two-qubit gate infidelity phonon occupation temperature dependence trap frequency Lamb-Dicke trapped ion'
+  [tool] search_arxiv: 'Molmer-Sorensen gate robustness thermal motion motional heating ground state cooling infidelity scaling'
+  [tool] search_arxiv: 'MAGIC magnetic gradient induced coupling two-qubit gate trapped ions thermal motion'
+  [tool] search_arxiv: 'MAGIC magnetic gradient two-qubit gate trapped ions thermal robustness'
+  [tool] search_arxiv: 'MAGIC magnetic gradient two-qubit gate trapped ion thermal robustness cooling'
+  [tool] search_arxiv: 'MAGIC gate trapped ion'
+  [tool] search_arxiv: 'magnetic gradient induced coupling entangling gate hyperfine qubit microwave ion trap'
+  [tool] search_arxiv: 'MAGIC entangling gate radiofrequency static magnetic gradient ytterbium temperature robustness Wunderlich'
+  [tool] search_arxiv: 'trapped ion entangling gate fidelity sensitivity motional temperature phonon number Lamb-Dicke thermal excitation'
+  [tool] save_paper #9: Entangling-gate error from coherently displaced motional modes of trap
+  [tool] save_paper #10: Integrated 9Be+ multi-qubit gate device for the ion-trap quantum compu
+  [tool] save_paper #11: Fast Ion Gates Outside the Lamb-Dicke Regime by Robust Quantum Optimal
+  [tool] save_paper #12: High-fidelity quantum logic gates using trapped-ion hyperfine qubits
+  [tool] save_note #10: Simulations of Mølmer–Sørensen gates on a shared motional mode carryin
+  [tool] save_note #11: Entangling gates in trapped-ion computing have primarily targeted ions
+  [tool] save_note #12: A two-qubit Mølmer–Sørensen gate on a magnetic-field-insensitive hyper
+  [tool] save_note #13: A robust quantum optimal control framework using amplitude- and phase-
+  [tool] save_note #14: For a laser-driven two-qubit gate in 43Ca+ hyperfine qubits, a speed/f
+[stage 2/4] hypothesis generation (5 notes)
+  [tool] recall_prior_knowledge: 'MAGIC two-qubit gate robustness to thermal phonon number, ground-state cooling, trap frequency sensitivity' -> 12 hits
+  [tool] propose_hypothesis #4: In the ideal unitary MAGIC two-qubit gate (no noise, heating, or depha
+  [tool] propose_hypothesis #5: Raising the trap frequency reduces the gate's sensitivity to thermal m
+  [tool] propose_hypothesis #6: The thermal infidelity of the ideal MAGIC gate at fixed n̄ is governed
+[stage 3/4] experiments (3 hypotheses, budget 12 simulations)
+  [tool] run_simulation 1/12: b=100 T/m, nu_z=200 kHz, n_phon=8, n_th=0
+  [tool] run_simulation 2/12: b=100 T/m, nu_z=500 kHz, n_phon=8, n_th=0
+  [tool] run_simulation 3/12: b=100 T/m, nu_z=1000 kHz, n_phon=8, n_th=0
+  [tool] run_simulation 4/12: b=100 T/m, nu_z=2000 kHz, n_phon=8, n_th=0
+  [tool] run_simulation 5/12: b=10 T/m, nu_z=300 kHz, n_phon=8, n_th=0
+  [tool] run_simulation 6/12: b=300 T/m, nu_z=300 kHz, n_phon=8, n_th=0
+  [tool] run_simulation 7/12: b=10 T/m, nu_z=1000 kHz, n_phon=8, n_th=0
+  [tool]   -> failed, budget not consumed: gate time 0.661 s exceeds the 0.5 s simulation limit (J_eff too small at this operating point); increase b_grad or decrease nu_z_khz
+  [tool] run_simulation 7/12: b=300 T/m, nu_z=1000 kHz, n_phon=8, n_th=0
+  [tool] run_simulation 8/12: b=100 T/m, nu_z=500 kHz, n_phon=24, n_th=8

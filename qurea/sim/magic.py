@@ -36,6 +36,12 @@ BOUNDS = {
 # reasonable wall time.
 MAX_GATE_TIME_S = 0.5
 
+# Wall time is governed by trap cycles x Hilbert dimension. Density-
+# matrix (thermal) evolutions are ~dim x costlier per cycle, so cap
+# their cycle count; cycles = t_gate * nu_z ~ nu_z^3 / b^2, so the fix
+# for a rejected point is a lower trap frequency or larger gradient.
+MAX_THERMAL_CYCLES = 1500
+
 
 def magic_j_coupling(b_grad: float, nu_z: float, g_f: float, m_ion: float) -> float:
     """Leading-order MAGIC J-coupling for a 2-ion chain (COM + stretch).
@@ -101,6 +107,13 @@ def run_magic_experiment(
             f"gate time {t_gate:.3g} s exceeds the {MAX_GATE_TIME_S} s "
             "simulation limit (J_eff too small at this operating point); "
             "increase b_grad or decrease nu_z_khz")
+    cycles = t_gate * nu_z_khz * 1e3
+    if n_thermal > 0 and cycles > MAX_THERMAL_CYCLES:
+        raise ValueError(
+            f"thermal run rejected: {cycles:.0f} trap cycles exceeds the "
+            f"{MAX_THERMAL_CYCLES}-cycle limit for density-matrix "
+            "evolution (cycles scale as nu_z^3/b^2); choose a lower "
+            "nu_z_khz or larger b_grad for thermal points")
 
     n_phon = int(n_phon)
     dims = [2, 2, n_phon, n_phon]
