@@ -3,6 +3,12 @@
 
 *Run ID: 20260724-185105 · Report date: 2026-07-24*
 
+> **Correction (December 2026):** the runs in this report used g_F = 1.4. The
+> correct value for the ¹⁷¹Yb⁺ qubit is about 1.0. The model depends only on the
+> product of g_F and the gradient, so every result here belongs to a gradient 1.4
+> times larger than the one stated. At the stated gradients J is 1.96 times
+> smaller, the gate takes 1.96 times longer, and the fidelities differ.
+
 ## Research question
 
 How does the fidelity of a MAGIC (**MA**gnetic **G**radient **I**nduced **C**oupling) two-qubit gate scale with the magnetic-field gradient, and how robust is it to imperfect ground-state cooling?

@@ -86,7 +86,8 @@ The simulation evolves |++⟩ ⊗ |motional state⟩ under the full
 spin–phonon Hamiltonian for t = π/(4|J|) and compares the reduced
 two-spin state against the ideal Ising-evolved target. At the
 Khromova-like operating point (b = 24 T/m, ν_z/2π = 150 kHz,
-ground-state cooling) it reaches F ≈ 0.999, C ≈ 0.998. The residual
+ground-state cooling, g_F = 1.0) the gate takes 5.1 ms and reaches
+F ≈ 0.9999, C ≈ 0.9997. The residual
 infidelity comes from spin–phonon entanglement, a higher-order effect
 the hypothesis loop can then explore (gradient scaling, thermal
 occupation, truncation convergence).

@@ -63,7 +63,9 @@ def run_magic_experiment(
     b_grad: float = 24.0,
     nu_z_khz: float = 150.0,
     n_phon: int = 8,
-    g_f: float = 1.4,
+    # g_F = g_J/2 ~ 1.0 for the 171Yb+ F=0 to F=1, mF=+-1 qubit, i.e.
+    # dE/dB = mu_B = h x 1.4 MHz/G
+    g_f: float = 1.0,
     ion_mass_amu: float = 171.0,
     n_thermal: float = 0.0,
 ) -> dict:
@@ -78,7 +80,8 @@ def run_magic_experiment(
         b_grad: static magnetic-field gradient in T/m.
         nu_z_khz: axial trap frequency nu_z/2pi in kHz.
         n_phon: phonon-space truncation per motional mode.
-        g_f: effective Lande factor of the qubit transition.
+        g_f: effective Lande factor of the qubit transition (dE/dB in
+            units of mu_B).
         ion_mass_amu: ion mass in atomic mass units (171 for Yb+).
         n_thermal: mean thermal phonon number of the initial motional
             state (0 = ground-state cooling).
